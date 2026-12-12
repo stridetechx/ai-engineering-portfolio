@@ -8,6 +8,10 @@
 | **Stack** | TanStack Start (React + TypeScript, Vite) on edge workers · Lovable Cloud (Postgres with row-level security, Auth, Storage) · Gemini 2.5 Flash · Gmail API · DTDC API · Shiprocket API |
 | **Status** | Live in production since April 2026 · 250+ orders · used daily by a 2–5 person team |
 
+![Before and after: six manual steps (15–25 min per order) became an automated, mostly one-click flow (1–2 min per order)](assets/po-pilot-before-after.svg)
+
+*Hours saved is worked out from the per-order times across 250+ orders: (15−2) to (25−1) minutes × 250.*
+
 ## Problem
 Amazon fulfilment centres in each state email the vendor purchase orders as PDFs. Every order meant:
 
