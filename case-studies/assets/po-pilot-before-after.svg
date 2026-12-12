@@ -1,106 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="940" viewBox="0 0 1200 940" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
-<rect width="1200" height="940" rx="24" fill="#FFFFFF"/>
-<text x="40" y="58" font-size="28" font-weight="700" fill="#111827">PO Pilot: one Amazon purchase order, before and after</text>
-<text x="40" y="88" font-size="16" fill="#6B7280">Six manual steps per order became one reviewed, mostly one-click flow</text>
-<rect x="40" y="112" width="540" height="44" rx="12" fill="#FEF2F2"/>
-<text x="60" y="140" font-size="17" font-weight="700" fill="#B91C1C">BEFORE · manual</text>
-<text x="560" y="140" font-size="15" font-weight="600" fill="#B91C1C" text-anchor="end">15–25 min per order</text>
-<rect x="620" y="112" width="540" height="44" rx="12" fill="#ECFDF5"/>
-<text x="640" y="140" font-size="17" font-weight="700" fill="#047857">AFTER · PO Pilot</text>
-<text x="1140" y="140" font-size="15" font-weight="600" fill="#047857" text-anchor="end">1–2 min per order</text>
-<rect x="40" y="172" width="540" height="70" rx="14" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5"/>
-<circle cx="72" cy="207" r="15" fill="#FEE2E2"/><text x="72" y="212" font-size="14" font-weight="700" fill="#B91C1C" text-anchor="middle">1</text>
-<text x="100" y="203" font-size="17" font-weight="600" fill="#111827">Watch the inbox for POs</text>
-<text x="100" y="225" font-size="13.5" fill="#6B7280">Someone checks Gmail through the day</text>
-<rect x="490.8" y="194" width="73.19999999999999" height="26" rx="13" fill="#FEE2E2"/>
-<text x="527.4" y="212" font-size="13" font-weight="700" fill="#B91C1C" text-anchor="middle">Manual</text>
-<rect x="620" y="172" width="540" height="70" rx="14" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
-<circle cx="652" cy="207" r="15" fill="#D1FAE5"/><text x="652" y="212" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">1</text>
-<text x="680" y="203" font-size="17" font-weight="600" fill="#111827">Sync now pulls PO emails</text>
-<text x="680" y="225" font-size="13.5" fill="#6B7280">Labelled emails become draft orders, deduped</text>
-<rect x="1046.2" y="194" width="97.8" height="26" rx="13" fill="#D1FAE5"/>
-<text x="1095.1" y="212" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">Automatic</text>
-<path d="M588 207 L612 207 M604 200 L612 207 L604 214" stroke="#9CA3AF" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="40" y="258" width="540" height="70" rx="14" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5"/>
-<circle cx="72" cy="293" r="15" fill="#FEE2E2"/><text x="72" y="298" font-size="14" font-weight="700" fill="#B91C1C" text-anchor="middle">2</text>
-<text x="100" y="289" font-size="17" font-weight="600" fill="#111827">Re-type the PDF by hand</text>
-<text x="100" y="311" font-size="13.5" fill="#6B7280">~20 header fields plus every line item</text>
-<rect x="490.8" y="280" width="73.19999999999999" height="26" rx="13" fill="#FEE2E2"/>
-<text x="527.4" y="298" font-size="13" font-weight="700" fill="#B91C1C" text-anchor="middle">Manual</text>
-<rect x="620" y="258" width="540" height="70" rx="14" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
-<circle cx="652" cy="293" r="15" fill="#EDE9FE"/><text x="652" y="298" font-size="14" font-weight="700" fill="#6D28D9" text-anchor="middle">2</text>
-<text x="680" y="289" font-size="17" font-weight="600" fill="#111827">Gemini fills the order form</text>
-<text x="680" y="311" font-size="13.5" fill="#6B7280">Reads the PDF, matches it to the catalog</text>
-<rect x="1029.8" y="280" width="114.19999999999999" height="26" rx="13" fill="#EDE9FE"/>
-<text x="1086.9" y="298" font-size="13" font-weight="700" fill="#6D28D9" text-anchor="middle">AI + review</text>
-<path d="M588 293 L612 293 M604 286 L612 293 L604 300" stroke="#9CA3AF" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="40" y="344" width="540" height="70" rx="14" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5"/>
-<circle cx="72" cy="379" r="15" fill="#FEE2E2"/><text x="72" y="384" font-size="14" font-weight="700" fill="#B91C1C" text-anchor="middle">3</text>
-<text x="100" y="375" font-size="17" font-weight="600" fill="#111827">Look up rates, work out GST</text>
-<text x="100" y="397" font-size="13.5" fill="#6B7280">Spreadsheet maths, easy to get wrong</text>
-<rect x="490.8" y="366" width="73.19999999999999" height="26" rx="13" fill="#FEE2E2"/>
-<text x="527.4" y="384" font-size="13" font-weight="700" fill="#B91C1C" text-anchor="middle">Manual</text>
-<rect x="620" y="344" width="540" height="70" rx="14" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
-<circle cx="652" cy="379" r="15" fill="#D1FAE5"/><text x="652" y="384" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">3</text>
-<text x="680" y="375" font-size="17" font-weight="600" fill="#111827">Rates and GST applied for you</text>
-<text x="680" y="397" font-size="13.5" fill="#6B7280">From the product list, per financial year</text>
-<rect x="1046.2" y="366" width="97.8" height="26" rx="13" fill="#D1FAE5"/>
-<text x="1095.1" y="384" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">Automatic</text>
-<path d="M588 379 L612 379 M604 372 L612 379 L604 386" stroke="#9CA3AF" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="40" y="430" width="540" height="70" rx="14" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5"/>
-<circle cx="72" cy="465" r="15" fill="#FEE2E2"/><text x="72" y="470" font-size="14" font-weight="700" fill="#B91C1C" text-anchor="middle">4</text>
-<text x="100" y="461" font-size="17" font-weight="600" fill="#111827">Book on the courier portal</text>
-<text x="100" y="483" font-size="13.5" fill="#6B7280">Re-type addresses into DTDC / Shiprocket</text>
-<rect x="490.8" y="452" width="73.19999999999999" height="26" rx="13" fill="#FEE2E2"/>
-<text x="527.4" y="470" font-size="13" font-weight="700" fill="#B91C1C" text-anchor="middle">Manual</text>
-<rect x="620" y="430" width="540" height="70" rx="14" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
-<circle cx="652" cy="465" r="15" fill="#DBEAFE"/><text x="652" y="470" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="middle">4</text>
-<text x="680" y="461" font-size="17" font-weight="600" fill="#111827">Shipment booked by API</text>
-<text x="680" y="483" font-size="13.5" fill="#6B7280">AWB and label saved to the order</text>
-<rect x="1062.6" y="452" width="81.39999999999999" height="26" rx="13" fill="#DBEAFE"/>
-<text x="1103.3" y="470" font-size="13" font-weight="700" fill="#1D4ED8" text-anchor="middle">1 click</text>
-<path d="M588 465 L612 465 M604 458 L612 465 L604 472" stroke="#9CA3AF" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="40" y="516" width="540" height="70" rx="14" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5"/>
-<circle cx="72" cy="551" r="15" fill="#FEE2E2"/><text x="72" y="556" font-size="14" font-weight="700" fill="#B91C1C" text-anchor="middle">5</text>
-<text x="100" y="547" font-size="17" font-weight="600" fill="#111827">Write the confirmation email</text>
-<text x="100" y="569" font-size="13.5" fill="#6B7280">Draft and send it to the warehouse</text>
-<rect x="490.8" y="538" width="73.19999999999999" height="26" rx="13" fill="#FEE2E2"/>
-<text x="527.4" y="556" font-size="13" font-weight="700" fill="#B91C1C" text-anchor="middle">Manual</text>
-<rect x="620" y="516" width="540" height="70" rx="14" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
-<circle cx="652" cy="551" r="15" fill="#DBEAFE"/><text x="652" y="556" font-size="14" font-weight="700" fill="#1D4ED8" text-anchor="middle">5</text>
-<text x="680" y="547" font-size="17" font-weight="600" fill="#111827">Threaded reply in Gmail</text>
-<text x="680" y="569" font-size="13.5" fill="#6B7280">Lands in the original PO thread</text>
-<rect x="1062.6" y="538" width="81.39999999999999" height="26" rx="13" fill="#DBEAFE"/>
-<text x="1103.3" y="556" font-size="13" font-weight="700" fill="#1D4ED8" text-anchor="middle">1 click</text>
-<path d="M588 551 L612 551 M604 544 L612 551 L604 558" stroke="#9CA3AF" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="40" y="602" width="540" height="70" rx="14" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5"/>
-<circle cx="72" cy="637" r="15" fill="#FEE2E2"/><text x="72" y="642" font-size="14" font-weight="700" fill="#B91C1C" text-anchor="middle">6</text>
-<text x="100" y="633" font-size="17" font-weight="600" fill="#111827">Track payments in a spreadsheet</text>
-<text x="100" y="655" font-size="13.5" fill="#6B7280">Overdue invoices are easy to miss</text>
-<rect x="490.8" y="624" width="73.19999999999999" height="26" rx="13" fill="#FEE2E2"/>
-<text x="527.4" y="642" font-size="13" font-weight="700" fill="#B91C1C" text-anchor="middle">Manual</text>
-<rect x="620" y="602" width="540" height="70" rx="14" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
-<circle cx="652" cy="637" r="15" fill="#D1FAE5"/><text x="652" y="642" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">6</text>
-<text x="680" y="633" font-size="17" font-weight="600" fill="#111827">Status flow + overdue alerts</text>
-<text x="680" y="655" font-size="13.5" fill="#6B7280">Aging buckets on the finance dashboard</text>
-<rect x="1046.2" y="624" width="97.8" height="26" rx="13" fill="#D1FAE5"/>
-<text x="1095.1" y="642" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">Automatic</text>
-<path d="M588 637 L612 637 M604 630 L612 637 L604 644" stroke="#9CA3AF" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="40" y1="690" x2="1160" y2="690" stroke="#E5E7EB"/>
-<text x="40" y="720" font-size="18" font-weight="700" fill="#111827">Time per order</text>
-<text x="40" y="762" font-size="15" font-weight="600" fill="#B91C1C">Manual</text>
-<rect x="170" y="744" width="750" height="26" rx="8" fill="#FECACA"/><rect x="170" y="744" width="450" height="26" rx="8" fill="#DC2626"/>
-<text x="934" y="763" font-size="16" font-weight="700" fill="#B91C1C">15–25 min</text>
-<text x="40" y="804" font-size="15" font-weight="600" fill="#047857">PO Pilot</text>
-<rect x="170" y="786" width="60" height="26" rx="8" fill="#A7F3D0"/><rect x="170" y="786" width="30" height="26" rx="8" fill="#059669"/>
-<text x="244" y="805" font-size="16" font-weight="700" fill="#047857">1–2 min</text>
-<rect x="40" y="826" width="360" height="84" rx="14" fill="#F9FAFB" stroke="#E5E7EB"/>
-<text x="60" y="864" font-size="26" font-weight="800" fill="#047857">8–25×</text>
-<text x="60" y="890" font-size="14" fill="#374151">faster per order</text>
-<rect x="420" y="826" width="360" height="84" rx="14" fill="#F9FAFB" stroke="#E5E7EB"/>
-<text x="440" y="864" font-size="26" font-weight="800" fill="#047857">~55–100 hrs</text>
-<text x="440" y="890" font-size="14" fill="#374151">of manual work removed across 250+ orders</text>
-<rect x="800" y="826" width="360" height="84" rx="14" fill="#F9FAFB" stroke="#E5E7EB"/>
-<text x="820" y="864" font-size="26" font-weight="800" fill="#047857">0</text>
-<text x="820" y="890" font-size="14" fill="#374151">duplicate orders, with automatic dedupe</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1000" height="520" fill="#FFFFFF"/>
+<text x="40" y="60" font-size="22" font-weight="700" fill="#111827">Before</text>
+<text x="118" y="60" font-size="16" fill="#9CA3AF">Manual</text>
+<line x1="40" y1="80" x2="470" y2="80" stroke="#111827" stroke-width="1.5"/>
+<text x="40" y="113" font-size="16" fill="#9CA3AF">1</text>
+<text x="68" y="113" font-size="16" fill="#6B7280">Check the inbox for new POs</text>
+<line x1="40" y1="132" x2="470" y2="132" stroke="#E5E7EB"/>
+<text x="40" y="165" font-size="16" fill="#9CA3AF">2</text>
+<text x="68" y="165" font-size="16" fill="#6B7280">Re-type the PDF into a spreadsheet</text>
+<line x1="40" y1="184" x2="470" y2="184" stroke="#E5E7EB"/>
+<text x="40" y="217" font-size="16" fill="#9CA3AF">3</text>
+<text x="68" y="217" font-size="16" fill="#6B7280">Look up rates and work out GST</text>
+<line x1="40" y1="236" x2="470" y2="236" stroke="#E5E7EB"/>
+<text x="40" y="269" font-size="16" fill="#9CA3AF">4</text>
+<text x="68" y="269" font-size="16" fill="#6B7280">Re-type addresses on the courier portal</text>
+<line x1="40" y1="288" x2="470" y2="288" stroke="#E5E7EB"/>
+<text x="40" y="321" font-size="16" fill="#9CA3AF">5</text>
+<text x="68" y="321" font-size="16" fill="#6B7280">Write the confirmation email</text>
+<line x1="40" y1="340" x2="470" y2="340" stroke="#E5E7EB"/>
+<text x="40" y="373" font-size="16" fill="#9CA3AF">6</text>
+<text x="68" y="373" font-size="16" fill="#6B7280">Track payment in a spreadsheet</text>
+<line x1="40" y1="392" x2="470" y2="392" stroke="#E5E7EB"/>
+<text x="40" y="438" font-size="14" fill="#9CA3AF">Time per order</text>
+<text x="40" y="478" font-size="34" font-weight="700" fill="#9CA3AF">15–25 min</text>
+<text x="530" y="60" font-size="22" font-weight="700" fill="#111827">After</text>
+<text x="592" y="60" font-size="16" fill="#9CA3AF">PO Pilot</text>
+<line x1="530" y1="80" x2="960" y2="80" stroke="#111827" stroke-width="1.5"/>
+<text x="530" y="113" font-size="16" fill="#9CA3AF">1</text>
+<text x="558" y="113" font-size="16" fill="#111827">Sync pulls PO emails in</text>
+<line x1="530" y1="132" x2="960" y2="132" stroke="#E5E7EB"/>
+<text x="530" y="165" font-size="16" fill="#9CA3AF">2</text>
+<text x="558" y="165" font-size="16" fill="#111827">Gemini fills the order; team reviews</text>
+<line x1="530" y1="184" x2="960" y2="184" stroke="#E5E7EB"/>
+<text x="530" y="217" font-size="16" fill="#9CA3AF">3</text>
+<text x="558" y="217" font-size="16" fill="#111827">Rates and GST come from the product list</text>
+<line x1="530" y1="236" x2="960" y2="236" stroke="#E5E7EB"/>
+<text x="530" y="269" font-size="16" fill="#9CA3AF">4</text>
+<text x="558" y="269" font-size="16" fill="#111827">Shipment booked by API, label saved</text>
+<line x1="530" y1="288" x2="960" y2="288" stroke="#E5E7EB"/>
+<text x="530" y="321" font-size="16" fill="#9CA3AF">5</text>
+<text x="558" y="321" font-size="16" fill="#111827">Reply sent in the original thread</text>
+<line x1="530" y1="340" x2="960" y2="340" stroke="#E5E7EB"/>
+<text x="530" y="373" font-size="16" fill="#9CA3AF">6</text>
+<text x="558" y="373" font-size="16" fill="#111827">Status and overdue tracked automatically</text>
+<line x1="530" y1="392" x2="960" y2="392" stroke="#E5E7EB"/>
+<text x="530" y="438" font-size="14" fill="#9CA3AF">Time per order</text>
+<text x="530" y="478" font-size="34" font-weight="700" fill="#111827">1–2 min</text>
 </svg>
