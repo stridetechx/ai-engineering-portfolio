@@ -1,4 +1,4 @@
-# 03 · Operations portal for a global-mobility firm
+# 04 · Operations portal for a global-mobility firm
 
 | | |
 |---|---|
@@ -54,4 +54,4 @@ Vercel for the app, Supabase (Mumbai region, for data residency and latency) for
 - [fill in after go-live: e.g. time to answer a status query, cases per coordinator]
 
 ## What I'd do next
-Event-driven notifications (stage change → email/WhatsApp to the client's HR contact) using database triggers, the same pattern as in [case study 05](05-realtime-messenger.md).
+Event-driven notifications (stage change → email/WhatsApp to the client's HR contact) using database triggers, the same pattern as in [case study 06](06-realtime-messenger.md).

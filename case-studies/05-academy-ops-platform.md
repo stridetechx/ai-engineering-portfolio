@@ -1,4 +1,4 @@
-# 04 · Sports academy operations platform (built once, deployed twice)
+# 05 · Sports academy operations platform (built once, deployed twice)
 
 | | |
 |---|---|

@@ -11,7 +11,7 @@
 I use Claude Code every day as my main development environment.
 - **Agent writes, I review.** I own the architecture, the data model and every migration; the agent does the typing, the boilerplate and the first draft of tests.
 - **Context on purpose.** Each project keeps decisions, gotchas and conventions written down so the agent doesn't re-ask or regress.
-- **Build my own tools when off-the-shelf ones fall short.** See the [creative-suite MCP server](../case-studies/02-creative-suite-mcp-server.md).
+- **Build my own tools when off-the-shelf ones fall short.** See the [creative-suite MCP server](../case-studies/03-creative-suite-mcp-server.md).
 - **Verify, don't trust.** Run it, read the logs, check the database. "The agent said it's done" doesn't count as done.
 
 ## AI system design checklist

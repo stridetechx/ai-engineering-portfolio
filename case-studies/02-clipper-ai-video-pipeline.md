@@ -1,4 +1,4 @@
-# 01 · Clipper: long video → captioned Instagram Reels, automatically
+# 02 · Clipper: long video → captioned Instagram Reels, automatically
 
 | | |
 |---|---|

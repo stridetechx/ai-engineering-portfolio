@@ -1,4 +1,4 @@
-# 06 · PO Pilot: order-to-cash automation for an Amazon vendor
+# 01 · PO Pilot: order-to-cash automation for an Amazon vendor
 
 | | |
 |---|---|

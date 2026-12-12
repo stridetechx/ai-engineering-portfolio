@@ -1,4 +1,4 @@
-# 02 · Creative-suite MCP server: letting Claude edit in Premiere Pro and After Effects
+# 03 · Creative-suite MCP server: letting Claude edit in Premiere Pro and After Effects
 
 | | |
 |---|---|
