@@ -3,7 +3,7 @@
 > I build AI systems for real businesses: connect their tools, automate the workflow, put an agent where judgment is needed, and ship it to the cloud.
 > Most of this work lives in private client repos. This repository explains **what I built, how it's architected, and what it changed**, without exposing proprietary code or client data.
 
-**[Your Name]** · [LinkedIn](#) · [GitHub](https://github.com/stridetechx) · [Email](#) · Based in India · Open to remote
+[GitHub](https://github.com/stridetechx) · Based in India · Open to remote
 
 ---
 
@@ -13,7 +13,7 @@
 |---|---|
 | Connect various tools to automate workflows | [Amazon vendor automation](case-studies/01-amazon-vendor-order-automation.md) (Gmail → Gemini → DTDC / Shiprocket → warehouse confirmation), [Clipper](case-studies/02-clipper-ai-video-pipeline.md) (YouTube/Drive → Whisper → Claude → ffmpeg → Instagram Graph API) |
 | Build automations and AI agents | [Amazon vendor automation](case-studies/01-amazon-vendor-order-automation.md) (Gemini reads PO PDFs into forms), [Clipper](case-studies/02-clipper-ai-video-pipeline.md) (Claude structured-output clip editor), [Creative-suite MCP server](case-studies/03-creative-suite-mcp-server.md) (55 tools that let Claude edit video) |
-| Deploy applications on cloud | Edge workers ([PO Pilot](case-studies/01-amazon-vendor-order-automation.md), live), Supabase (Postgres, RLS, edge functions, storage), EAS → App Store / Play Store ([academy app](case-studies/05-sports-academy-app.md)), Vercel (client portal, planned), Netlify ([add project](#project-index)) |
+| Deploy applications on cloud | Edge workers ([PO Pilot](case-studies/01-amazon-vendor-order-automation.md), live), Supabase (Postgres, RLS, edge functions, storage), EAS → App Store / Play Store ([academy app](case-studies/05-sports-academy-app.md)), Vercel (client portal, planned) |
 | Work directly with clients, own projects end to end | [Amazon vendor automation](case-studies/01-amazon-vendor-order-automation.md), [Global-mobility client portal](case-studies/04-client-portal-global-mobility.md) (scoping → costing → 20-day build plan → delivery), [Sports academy app](case-studies/05-sports-academy-app.md) (spreadsheets → app in ~3 weeks, submitted to the App Store) |
 | *Big plus:* coding agents daily | Everything here was built with AI coding agents: Claude Code daily, and Lovable for PO Pilot. See [How I work](docs/how-i-work.md). |
 | *Big plus:* own AI harness | [Creative-suite MCP server](case-studies/03-creative-suite-mcp-server.md): my own tool layer between Claude and Premiere Pro / After Effects |
@@ -30,19 +30,16 @@
 | 03 | [Creative-suite MCP server](case-studies/03-creative-suite-mcp-server.md) | Own tool | MCP tool server for Claude (55 tools) | TypeScript, MCP SDK, WebSocket, UXP, AppleScript/ExtendScript | v0.5; edited a full YouTube video |
 | 04 | [Global-mobility client portal](case-studies/04-client-portal-global-mobility.md) | Client (private) | 23-stage workflow engine; AI assistant in phase 3 | Next.js 16, Supabase, RLS, shadcn/ui, Vercel | In development: phase 1 built |
 | 05 | [Sports academy app: attendance, fees and GST](case-studies/05-sports-academy-app.md) | Client (private) | Offline attendance, GST invoicing, data migration of 446 students | Expo / React Native, Supabase (RLS, server functions), expo-sqlite | In App Store review / Play closed test |
-| — | *[Netlify project — add here]* | | | | |
-
-Each case study follows the same structure: **Problem → Constraints → Architecture → AI integration → Deployment → Results → What I'd do next.** Template: [case-studies/_TEMPLATE.md](case-studies/_TEMPLATE.md).
 
 ---
 
 ## Stack I reach for
 
-- **AI:** Claude API (structured outputs, tool use), MCP servers, Whisper, prompt design with schema-validated output, fallbacks when the model is unavailable
+- **AI:** Claude API (structured outputs, tool use), Gemini (PDF extraction), MCP servers, Whisper, prompt design with schema-validated output, fallbacks when the model is unavailable
 - **Automation glue:** Webhooks, Postgres triggers + `pg_net`, edge functions, cron/schedulers, official platform APIs (Instagram Graph, App Store Connect)
 - **Backend:** Supabase (Postgres, RLS, RPCs, Realtime, Auth), FastAPI, Node/TypeScript
 - **Frontend:** Next.js (App Router), React Native / Expo, TanStack Start
-- **Deploy:** Vercel, Netlify, Supabase, EAS, GitHub Pages, Linux VMs (Oracle Cloud)
+- **Deploy:** Edge workers, Vercel, Netlify, Supabase, EAS (App Store / Play Store), GitHub Pages
 
 ## Want to see the code?
 
