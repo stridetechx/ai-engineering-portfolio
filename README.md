@@ -1,0 +1,52 @@
+# Applied AI Engineering — Case Studies
+
+> I build AI systems for real businesses: connect their tools, automate the workflow, put an agent where judgment is needed, and ship it to the cloud.
+> Most of this work lives in private client repos. This repository explains **what I built, how it's architected, and what it changed**, without exposing proprietary code or client data.
+
+**[Your Name]** · [LinkedIn](#) · [GitHub](https://github.com/astrisc) · [Email](#) · Based in India · Open to remote
+
+---
+
+## What I do, mapped to the role
+
+| The role asks for | Where I've done it |
+|---|---|
+| Connect various tools to automate workflows | [Clipper](case-studies/01-clipper-ai-video-pipeline.md) (YouTube/Drive → Whisper → Claude → ffmpeg → Instagram Graph API), [Messenger](case-studies/05-realtime-messenger.md) (Postgres triggers → edge functions → APNs) |
+| Build automations and AI agents | [Clipper](case-studies/01-clipper-ai-video-pipeline.md) (Claude structured-output clip editor), [Creative-suite MCP server](case-studies/02-creative-suite-mcp-server.md) (55 tools that let Claude edit video) |
+| Deploy applications on cloud | Vercel (Next.js portal), Supabase (Postgres, RLS, edge functions), EAS + App Store, GitHub Pages, Oracle Cloud (in progress), Netlify ([add project](#project-index)) |
+| Work directly with clients, own projects end to end | [Global-mobility client portal](case-studies/03-client-portal-global-mobility.md) (scoping → costing → 20-day build plan → delivery), [Academy ops platform](case-studies/04-academy-ops-platform.md) (requirements → App Store submission) |
+| *Big plus:* coding agents daily | Every project here was built with Claude Code as a daily driver. See [How I work](docs/how-i-work.md). |
+| *Big plus:* own AI harness | [Creative-suite MCP server](case-studies/02-creative-suite-mcp-server.md): my own tool layer between Claude and Premiere Pro / After Effects |
+| *Big plus:* ship side projects | [Clipper](case-studies/01-clipper-ai-video-pipeline.md), [Messenger](case-studies/05-realtime-messenger.md), a cricket scoring app, and an agency site |
+
+---
+
+## Project index
+
+| # | Project | Type | AI / automation | Stack | Status |
+|---|---|---|---|---|---|
+| 01 | [Clipper — long video → Instagram Reels](case-studies/01-clipper-ai-video-pipeline.md) | Own product | Whisper + Claude agent, scheduled publishing | Python, FastAPI, ffmpeg, OpenCV, SQLite, Instagram Graph API | Pipeline working end to end; cloud deploy in progress |
+| 02 | [Creative-suite MCP server](case-studies/02-creative-suite-mcp-server.md) | Own tool | MCP tool server for Claude (55 tools) | TypeScript, MCP SDK, WebSocket, UXP, AppleScript/ExtendScript | In daily use (v0.5.x) |
+| 03 | [Global-mobility client portal](case-studies/03-client-portal-global-mobility.md) | Client (private) | Workflow engine now; AI layer in phase 3 | Next.js 16, Supabase, RLS, shadcn/ui, Vercel | Phase 1 delivered, phase 2 in progress |
+| 04 | [Sports academy operations platform](case-studies/04-academy-ops-platform.md) | Client (private) | Approval workflows, offline sync, reusable build spec | Expo / React Native, Supabase, EAS | Submitted to App Store; spec reused for 2nd client |
+| 05 | [Realtime messenger with push and calls](case-studies/05-realtime-messenger.md) | Side project | Event-driven automation (DB triggers → push) | SwiftUI, Supabase Realtime, Edge Functions, pg_net, WebRTC, APNs | On TestFlight |
+| — | *[Netlify project — add here]* | | | | |
+
+Each case study follows the same structure: **Problem → Constraints → Architecture → AI integration → Deployment → Results → What I'd do next.** Template: [case-studies/_TEMPLATE.md](case-studies/_TEMPLATE.md).
+
+---
+
+## Stack I reach for
+
+- **AI:** Claude API (structured outputs, tool use), MCP servers, Whisper, prompt design with schema-validated output, fallbacks when the model is unavailable
+- **Automation glue:** Webhooks, Postgres triggers + `pg_net`, edge functions, cron/schedulers, official platform APIs (Instagram Graph, APNs, App Store Connect)
+- **Backend:** Supabase (Postgres, RLS, RPCs, Realtime, Auth), FastAPI, Node/TypeScript
+- **Frontend:** Next.js (App Router), React Native / Expo, SwiftUI
+- **Deploy:** Vercel, Netlify, Supabase, EAS, GitHub Pages, Linux VMs (Oracle Cloud)
+
+## Want to see the code?
+
+Client code is under NDA, so it isn't here. I'm happy to:
+- walk through the private repos on a screen share,
+- do a live demo of Clipper or the MCP server,
+- or pair on a small task so you can see how I work with coding agents.
