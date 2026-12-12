@@ -30,7 +30,7 @@
 | 03 | [Global-mobility client portal](case-studies/03-client-portal-global-mobility.md) | Client (private) | Workflow engine now; AI layer in phase 3 | Next.js 16, Supabase, RLS, shadcn/ui, Vercel | Phase 1 delivered, phase 2 in progress |
 | 04 | [Sports academy operations platform](case-studies/04-academy-ops-platform.md) | Client (private) | Approval workflows, offline sync, reusable build spec | Expo / React Native, Supabase, EAS | Submitted to App Store; spec reused for 2nd client |
 | 05 | [Realtime messenger with push and calls](case-studies/05-realtime-messenger.md) | Side project | Event-driven automation (DB triggers → push) | SwiftUI, Supabase Realtime, Edge Functions, pg_net, WebRTC, APNs | On TestFlight |
-| 06 | [PO Pilot: Amazon vendor order-to-cash automation](case-studies/06-amazon-vendor-order-automation.md) | Client (private) | Gmail scraping, Gemini PDF → form, auto-booked shipments | Lovable (React/TS), Gmail API, Gemini, DTDC, Shiprocket | Live; 251 orders in FY26 |
+| 06 | [PO Pilot: Amazon vendor order-to-cash automation](case-studies/06-amazon-vendor-order-automation.md) | Client (private) | Gmail scraping, Gemini PDF → form, auto-booked shipments | TanStack Start, Lovable Cloud (Postgres/RLS), Gemini 2.5 Flash, Gmail, DTDC, Shiprocket | Live since Apr 2026; 250+ orders; 15–25 min → 1–2 min per order |
 | — | *[Netlify project — add here]* | | | | |
 
 Each case study follows the same structure: **Problem → Constraints → Architecture → AI integration → Deployment → Results → What I'd do next.** Template: [case-studies/_TEMPLATE.md](case-studies/_TEMPLATE.md).

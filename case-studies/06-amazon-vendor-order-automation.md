@@ -3,79 +3,107 @@
 | | |
 |---|---|
 | **Client** | Amazon vendor supplying hygiene products and dispensers to Amazon fulfilment centres across Indian states. Name withheld. |
-| **My role** | End to end: process discovery, system design, AI extraction, courier integrations, data model, delivery |
-| **How it was built** | AI-assisted: UI generated and iterated with Lovable (React + TypeScript), integrations and workflow designed and wired by me |
-| **Stack** | Lovable (React, TypeScript, Tailwind), [fill in: backend/database, e.g. Lovable Cloud / Supabase], Gmail API, Gemini, DTDC API, Shiprocket API |
-| **Status** | Live, in daily use. 251 seller orders processed in FY26. |
+| **My role** | End to end: process discovery, data model, AI extraction, Gmail and courier integrations, delivery |
+| **How it was built** | AI-assisted, with Lovable's agent: designed, built and deployed in **under two weeks** (vs. a typical 2–3 month agency build) |
+| **Stack** | TanStack Start (React + TypeScript, Vite) on edge workers · Lovable Cloud (Postgres with row-level security, Auth, Storage) · Gemini 2.5 Flash · Gmail API · DTDC API · Shiprocket API |
+| **Status** | Live in production since April 2026 · 250+ orders · used daily by a 2–5 person team |
 
 ## Problem
-Amazon fulfilment centres in each state send the vendor purchase orders by email as PDFs. Before PO Pilot, every order went through the same manual steps:
+Amazon fulfilment centres in each state email the vendor purchase orders as PDFs. Every order meant:
 
-1. Watch the inbox for new POs.
-2. Open the PDF and re-type the header, the Amazon buying entity, its GSTIN and addresses, and every line item into a seller order.
-3. Work out the rate and GST for each product for the current financial year.
-4. Pick a courier by package size and book the shipment.
-5. Email the warehouse to confirm.
-6. Chase payment, with no clear view of what was invoiced, paid or overdue.
+1. Spotting the PO in the inbox
+2. Reading the PDF and re-typing the header, Amazon entity, GSTIN, addresses and every line item into a spreadsheet
+3. Calculating GST by hand
+4. Opening a courier portal and re-typing the addresses to book a shipment
+5. Writing a confirmation email to the warehouse
+6. Chasing payment, with no clear view of what was invoiced, delivered or overdue
 
-Each order has around 20 header fields plus line items. With orders coming from many state warehouses, mistakes in GSTINs, rates and due dates were easy to make and expensive to fix.
+That took **15–25 minutes per order**. GST maths, duplicate POs and missed payments were constant risks.
 
 ## What I built
-PO Pilot, a custom web platform covering the whole order-to-cash flow. Modules: **Dashboard · Seller Orders · Gmail Inbox · Finance · Products · Buyers · Reports**.
+PO Pilot, a custom web platform covering the whole flow from purchase order to payment. Modules: **Dashboard · Seller Orders · Gmail Inbox · Finance · Products · Buyers · Reports**.
 
 | Step | Before | With PO Pilot |
 |---|---|---|
-| New PO arrives | Someone checks the inbox | Gmail is scraped automatically and new POs show up in the platform |
-| Create seller order | Re-type the PDF by hand | **Upload SO PDF**: Gemini reads it and fills the whole form, then a person reviews it |
-| Buyer details | Look up the state entity, GSTIN and address | Picked from a buyer master: one Amazon entity per state, with GSTIN, GST address and contacts |
-| Pricing | Look up this year's rate and GST % | Products master with rates per financial year (FY25 / FY26 / FY27); one-click **Reprice all SOs** for a year |
-| Shipment | Pick a courier, book on its site | DTDC or Shiprocket booked by API, chosen by package size |
-| Confirmation | Write an email | Sent to the requesting warehouse automatically |
-| Payments | Spreadsheet, if at all | Status flow New PO → Dispatched → Delivered → Invoiced → Paid / Overdue, plus a finance dashboard |
+| New PO arrives | Someone watches the inbox | **Sync now** pulls labelled PO emails and turns each one into a draft order |
+| Create the seller order | Re-type the PDF | Gemini reads the PDF and fills the whole form; the team reviews and confirms |
+| Buyer and pricing | Look up the GSTIN, rate and GST % | Taken from the buyer list (one Amazon entity per state) and the product list with per-year rates (FY25–FY27), with one-click **Reprice all SOs** |
+| Invoice | Spreadsheet | Generated PDF invoice, or an uploaded invoice from the client's accounting system |
+| Shipment | Courier portal | DTDC or Shiprocket booked from the order screen; AWB and label PDF saved straight back |
+| Confirmation | Write an email | **Send confirmation email** replies in the original Gmail thread |
+| Payments | Spreadsheet, if at all | Invoiced → Dispatched → Delivered → Paid, with overdue alerts and a finance dashboard |
+
+**Result: 15–25 minutes → 1–2 minutes per order.**
 
 ## Architecture
 ```mermaid
 flowchart LR
-  GM[Vendor's Gmail] -- Gmail API --> INBOX[Gmail Inbox module<br/>PO emails + PDFs]
-  INBOX --> GEM[Gemini<br/>reads PO PDF]
-  GEM --> SO[Seller-order form<br/>auto-filled, human reviews]
-  BUY[(Buyers master<br/>state entity · GSTIN)] --> SO
-  PRD[(Products master<br/>HSN · FY rates · GST %)] --> SO
-  SO --> FLOW[Status flow<br/>New → Dispatched → Delivered → Invoiced → Paid / Overdue]
-  FLOW --> SHIP{Package size}
-  SHIP --> DTDC[DTDC API]
-  SHIP --> SR[Shiprocket API]
-  SHIP --> CONF[Auto-confirmation<br/>to Amazon warehouse]
-  FLOW --> FIN[Finance dashboard<br/>revenue trend · receivables aging · collection ratio]
+  GM[Client's Gmail<br/>label: AmazonPO] -- OAuth connector --> SYNC[Sync server function<br/>≤5 emails per run · dedupe]
+  SYNC --> PDFS[(source_pdfs bucket)]
+  SYNC --> GEM[Gemini 2.5 Flash<br/>PDF + product catalog]
+  GEM --> FORM[Draft seller order<br/>every field editable · amber alerts]
+  CAT[(Products · Buyers<br/>FY rates · GSTIN)] --> GEM
+  CAT --> FORM
+  FORM --> SO[(Seller orders · RLS)]
+  SO --> INV[Invoices<br/>generated or uploaded · one per partial shipment]
+  INV --> SHIP{Shipping modal<br/>weight · dimensions · pieces}
+  SHIP --> DTDC[DTDC API<br/>B2B · heavy · priority]
+  SHIP --> SR[Shiprocket API<br/>standard parcels]
+  DTDC --> AWB[AWB + label PDF saved]
+  SR --> AWB
+  AWB --> MAIL[Threaded reply<br/>in original Gmail thread]
+  SO --> FIN[Finance + Reports<br/>aging · MTD/QTD/YTD · CSV]
 ```
 
+- **Full-stack TypeScript:** TanStack Start server functions do all the privileged work (Gmail, Gemini, couriers), and every one checks the signed-in user first. The browser only talks to the database through row-level security.
+- **Files stay private:** source PDFs and invoices sit in private storage buckets and are only served through short-lived signed URLs.
+- **Built for edge limits:** the sync handles at most 5 emails per run so each request finishes inside the edge time limit. Running it again picks up the rest.
+
 ## AI integration
-- **Where the model sits:** turning a PO PDF into a structured seller order. PO layouts vary by warehouse and some are scans, so fixed parsing rules break. A multimodal model doesn't.
-- **What Gemini fills:** SO number and version, SO date, due date, payment terms, currency, supplier site ID, buyer state; the purchasing Amazon entity, GSTIN, ISD GSTIN, contact name and email, GST address; ship-to attention and address; Incoterms, ship method, ship via, freight; and line items (product, Amazon item number, UOM, line due date, quantity, rate, GST %).
-- **Grounded in master data:** extracted values are matched against the buyer and product masters, so GSTINs, HSN codes and rates come from records the vendor controls, not only from what the model read.
-- **Human in the loop:** everything lands in an editable form. Nothing becomes a seller order until someone clicks **Create SO**. The original PDF stays attached to the order for audit.
-- **Escape hatch:** a "Non-Amazon / Custom SO" mode for orders that don't come from Amazon.
+- **Model:** Gemini 2.5 Flash, called through Lovable's AI gateway with the PDF itself as input (not OCR text).
+- **Catalog in the prompt:** the current product catalog goes into the request with the PDF, so the model maps Amazon's descriptions to the vendor's own SKUs, rates and GST rates instead of inventing values.
+- **What it fills:** PO number and version, PO date, due date, payment terms, currency, supplier site ID, buyer state; the Amazon entity, GSTIN, contact and GST address; ship-to address; logistics terms; and every line item (product, Amazon item number, UOM, line due date, quantity, rate, GST %).
+- **When it's unsure:** if the PDF names a SKU or buyer that isn't on file, an amber banner appears with **Add to catalog / Add buyer** buttons pre-filled with what the model read. New master data is added in one click, never guessed.
+- **Human in the loop:** every field stays editable, and nothing becomes an order until someone confirms it.
+- **Accuracy:** above 95% on standard recurring POs (team estimate). Corrections come almost only from new SKUs, new warehouse entities, or POs split across several delivery slots.
 
-## Finance and reporting
-- Revenue trend split into collected, pending and overdue
-- Receivables aging in 0–30, 30–60, 60–90 and 90+ day buckets
-- Top buyers by state warehouse
-- Collection ratio
-- Time filters for 1M, 3M, 6M, 12M or all
+## Hard problems I solved
+| Problem | Solution |
+|---|---|
+| **Importing 250+ historical orders without duplicates.** Scanned PO numbers had OCR mix-ups like `17-` vs `I7-` and `90-` vs `9O-`. | Dedupe on the numeric suffix, so the same PO matches whatever the prefix was misread as. The same check guards every new sync. |
+| **Partial dispatches.** One Amazon PO often ships in several trucks. | Tabbed multi-invoice orders: each partial shipment has its own invoice, AWB and carrier. Invoices can be generated or uploaded from the client's accounting software. |
+| **Confirmations getting lost** in busy warehouse inboxes | Replies are sent with `In-Reply-To` / `References` headers taken from the original email, so the confirmation lands in the same thread as the PO |
+| **Inconsistent courier responses** | DTDC responses normalised into one shape, label PDFs streamed back from either carrier, and the team can switch carriers from the same modal if one fails |
 
-This turned "how much are we owed, and by which warehouse?" from a spreadsheet exercise into a single screen.
+## Integrations
+| System | Role |
+|---|---|
+| Gmail (OAuth connector) | Finds unread emails labelled `AmazonPO`, pulls PDF attachments, marks them read, sends threaded confirmations |
+| Gemini 2.5 Flash | Reads the PO PDF into a structured seller order, matched against the catalog |
+| DTDC API | B2B, heavier and priority consignments: booking, AWB, label, live tracking |
+| Shiprocket API | Standard parcels across aggregated carriers (Delhivery, Bluedart, …) from a preset pickup location |
 
-## Built with an AI app builder, on purpose
-I used Lovable to build the UI quickly, then put my time into the parts that decide whether the system works for the business: the order lifecycle, the Gemini extraction contract, master-data validation, financial-year pricing, the Gmail and courier integrations, and the finance views. Shipping a working, client-specific tool in [fill in: N] days instead of months is the point of applied AI work.
+## Who uses it
+| Role | Daily work in PO Pilot |
+|---|---|
+| Warehouse and dispatch | Sync Gmail, review AI drafts, book shipments, print labels |
+| Finance and billing | Generate or attach invoices, track payments, reconcile Amazon GRNs |
+| Admin / management | Set yearly product rates, approve new buyers and SKUs, review the finance dashboards |
 
 ## Results
-- **251 seller orders** processed through the platform in FY26
-- **17 SKUs** priced from one products master with per-year rates, instead of being looked up for every order
-- **Order entry:** [fill in: ~X min re-typing] → [fill in: ~Y min review] per PO
-- **Shipment booking and warehouse confirmation:** manual → automatic
-- **Receivables:** overdue amounts per warehouse visible at a glance, aged into 30-day buckets
+- **15–25 min → 1–2 min** per order
+- **250+ orders** run through the platform since April 2026
+- **No GST or billing errors** reported since launch: rates and tax come from the product list, not hand calculation
+- **No duplicate orders:** automatic dedupe at sync and on historical import
+- **Same-day dispatch:** AWB and label generated from the order screen, with no courier-portal step
+- **Receivables visible at a glance:** aging buckets, overdue alerts, MTD/QTD/YTD revenue, 12-month trend, CSV export
+- **Under two weeks** from start to production
+
+## Built with an AI app builder, on purpose
+I built PO Pilot with Lovable's agent. The tool did the typing; I did the parts that decide whether the system works for the business: mapping the vendor's real process, designing the order lifecycle, setting up the Gemini extraction against the catalog, the dedupe logic, the multi-invoice model, the Gmail threading and the courier integrations. Shipping a production system for a paying client in under two weeks is what applied AI engineering looks like.
 
 ## What I'd do next
-- Automated payment reminders for overdue invoices, driven by the aging buckets
-- Reconcile against remittance emails to mark orders as paid automatically
-- Track extraction accuracy (fields corrected by a person per PO) to know when review can get lighter
+- **Automatic sync:** a scheduled job or Gmail push notifications instead of the Sync now button
+- **Courier status by webhook,** so delivery updates on its own instead of on request
+- **Payment reminders** driven by the aging buckets, and automatic matching of remittance emails to mark orders paid
+- **Track how many fields people correct** on each order, to measure extraction accuracy instead of estimating it
