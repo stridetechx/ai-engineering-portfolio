@@ -3,7 +3,7 @@
 > I build AI systems for real businesses: connect their tools, automate the workflow, put an agent where judgment is needed, and ship it to the cloud.
 > Most of this work lives in private client repos. This repository explains **what I built, how it's architected, and what it changed**, without exposing proprietary code or client data.
 
-[GitHub](https://github.com/stridetechx) · Based in India · Open to remote
+**Abrar Ahmad** · [LinkedIn](https://www.linkedin.com/in/ahmxd/) · [GitHub](https://github.com/stridetechx) · [stridetechx@gmail.com](mailto:stridetechx@gmail.com) · Based in India · Open to remote
 
 ---
 
