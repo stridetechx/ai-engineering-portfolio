@@ -3,7 +3,7 @@
 > I build AI systems for real businesses: connect their tools, automate the workflow, put an agent where judgment is needed, and ship it to the cloud.
 > Most of this work lives in private client repos. This repository explains **what I built, how it's architected, and what it changed**, without exposing proprietary code or client data.
 
-**[Your Name]** · [LinkedIn](#) · [GitHub](https://github.com/astrisc) · [Email](#) · Based in India · Open to remote
+**[Your Name]** · [LinkedIn](#) · [GitHub](https://github.com/stridetechx) · [Email](#) · Based in India · Open to remote
 
 ---
 
